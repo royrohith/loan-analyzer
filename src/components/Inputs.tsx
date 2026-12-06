@@ -62,7 +62,6 @@ export function PeopleInputs({ inputs: i, set }: Props) {
             <NumField label="Existing EMIs (₹/mo)" value={p.existingEmi} onChange={(v) => up(k, { existingEmi: v })} money hint="Car, bike, other loans" />
             <NumField label="Max home-loan EMI (₹/mo)" value={p.maxEmi} onChange={(v) => up(k, { maxEmi: v })} money />
             <NumField label="Upfront cash brought (₹)" value={p.cash} onChange={(v) => up(k, { cash: v })} money />
-            <NumField label="Ownership in agreement" value={p.ownership} onChange={(v) => up(k, { ownership: v })} step={0.01} suffix="%" />
           </div>
         ))}
       </div>

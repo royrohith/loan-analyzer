@@ -2,7 +2,6 @@ import { motion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import { AddonsPanel } from './components/Addons'
 import { Charts } from './components/Charts'
-import { Ownership } from './components/Ownership'
 import { Scenarios } from './components/Compare'
 import { PeopleInputs, PropertyInputs } from './components/Inputs'
 import { Results } from './components/Results'
@@ -46,13 +45,12 @@ export default function App() {
           <button className="btn shrink-0" onClick={toggleDark} aria-pressed={dark}>{dark ? 'Light mode' : 'Dark mode'}</button>
         </div>
         <p className="text-sm text-slate-500">
-          If each of us pays X a month, when are we debt-free, how much interest do we pay, and what does each of us own? A discussion tool, not financial advice.
+          If each of us pays X a month, when are we debt-free and how much interest do we pay? A discussion tool, not financial advice.
           Numbers stay in your browser and in share links; nothing is sent to a server.
         </p>
       </header>
       <Results a={a} inputs={inputs} />
       <Charts a={a} hasAddons={hasAddons} />
-      <Ownership a={a} inputs={inputs} set={set} />
       <PropertyInputs inputs={inputs} set={set} />
       <PeopleInputs inputs={inputs} set={set} />
       <AddonsPanel inputs={inputs} set={set} />

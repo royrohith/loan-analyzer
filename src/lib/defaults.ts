@@ -25,9 +25,9 @@ export const defaultInputs = (): Inputs => {
     startMonth: (now.getMonth() + 3) % 12,
     rateStress: 0,
     people: [
-      { name: 'Person A', income: 120000, existingEmi: 20000, maxEmi: 30000, cash: 1500000, ownership: 33.34 },
-      { name: 'Person B', income: 100000, existingEmi: 0, maxEmi: 25000, cash: 1000000, ownership: 33.33 },
-      { name: 'Person C', income: 100000, existingEmi: 0, maxEmi: 25000, cash: 1000000, ownership: 33.33 },
+      { name: 'Person A', income: 120000, existingEmi: 20000, maxEmi: 30000, cash: 1500000 },
+      { name: 'Person B', income: 100000, existingEmi: 0, maxEmi: 25000, cash: 1000000 },
+      { name: 'Person C', income: 100000, existingEmi: 0, maxEmi: 25000, cash: 1000000 },
     ],
     addons: defaultAddons(),
   }

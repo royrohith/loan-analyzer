@@ -130,27 +130,6 @@ export function bankCheck(i: Inputs) {
   })
 }
 
-export function ownershipView(i: Inputs, sim: SimResult) {
-  const P = combinedEmi(i)
-  const shared = sim.totalEmiPaid + sim.totalPrepaid - (i.addons.family.on && i.addons.family.month === 0 ? Math.min(i.addons.family.amount, sim.loan) : 0)
-  const famRepay = sim.family ? sim.family.monthly * sim.family.months : 0
-  const familyLump = i.addons.family.on && i.addons.family.kind === 'gift' ? i.addons.family.amount : 0
-  const rawContribs = i.people.map((p) => {
-    const share = P > 0 ? p.maxEmi / P : 1 / i.people.length
-    return p.cash + share * (shared - (i.addons.family.on && i.addons.family.kind === 'gift' ? familyLump : 0) + famRepay)
-  })
-  const total = rawContribs.reduce((s, v) => s + v, 0)
-  const ownTotal = i.people.reduce((s, p) => s + p.ownership, 0)
-  return i.people.map((p, k) => ({
-    name: p.name,
-    contribution: rawContribs[k],
-    contribPct: total > 0 ? (rawContribs[k] / total) * 100 : 0,
-    ownPct: p.ownership,
-    ownTotal,
-    diff: (total > 0 ? (rawContribs[k] / total) * 100 : 0) - p.ownership,
-  }))
-}
-
 export interface Analysis {
   costs: ReturnType<typeof costs>
   P: number
@@ -160,7 +139,6 @@ export interface Analysis {
   savings: { key: string; label: string; years: number; interest: number }[]
   stress: { extra: number; emiForTenure: number; sim: SimResult }[]
   bank: ReturnType<typeof bankCheck>
-  ownership: ReturnType<typeof ownershipView>
   emergencyMonths: number
   neverCloses: boolean
 }
@@ -199,7 +177,6 @@ export function analyse(i: Inputs): Analysis {
     savings,
     stress,
     bank: bankCheck(i),
-    ownership: ownershipView(i, scenario),
     emergencyMonths: P > 0 ? surplus / P : 0,
     neverCloses: scenario.neverCloses || baseline.neverCloses,
   }

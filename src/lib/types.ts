@@ -4,7 +4,6 @@ export interface Person {
   existingEmi: number
   maxEmi: number // max home-loan EMI they will pay
   cash: number // upfront cash they bring
-  ownership: number // % written in the agreement
 }
 
 export interface Addons {
