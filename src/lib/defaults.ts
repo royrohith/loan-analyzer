@@ -1,10 +1,10 @@
 import type { Addons, Inputs } from './types'
 
 export const defaultAddons = (): Addons => ({
-  prepay: { on: false, amount: 200000, startMonth: 12, yearly: true },
+  prepay: { on: false, amount: 200000, startMonth: 12, yearly: true, endMonth: 0, growthPct: 0 },
   stepUp: { on: false, pct: 5 },
   family: { on: false, amount: 1000000, month: 0, kind: 'gift', repayYears: 5, repayRate: 0 },
-  od: { on: false, avgBalance: 300000, premium: 0.25 },
+  od: { on: false, avgBalance: 300000, premium: 0.25, fromMonth: 1, toMonth: 0 },
 })
 
 // Neutral placeholder numbers only. Real numbers live in the browser / share links.

@@ -58,6 +58,33 @@ describe('simulation', () => {
   })
 })
 
+describe('add-on windows', () => {
+  const base = () => withLoan(6000000, 9, 60000)
+  it('OD parked 5 years then withdrawn still saves interest, less than parked for life', () => {
+    const i = base()
+    const none = simulate(i, { addons: noAddons(i.addons) })
+    i.addons.od = { on: true, avgBalance: 1000000, premium: 0, fromMonth: 1, toMonth: 60 }
+    const five = simulate(i)
+    i.addons.od.toMonth = 0
+    const life = simulate(i)
+    expect(five.totalInterest).toBeLessThan(none.totalInterest)
+    expect(life.totalInterest).toBeLessThan(five.totalInterest)
+  })
+  it('premium can outweigh a short OD window', () => {
+    const i = base()
+    const none = simulate(i, { addons: noAddons(i.addons) })
+    i.addons.od = { on: true, avgBalance: 100000, premium: 1, fromMonth: 1, toMonth: 12 }
+    expect(simulate(i).totalInterest).toBeGreaterThan(none.totalInterest)
+  })
+  it('yearly prepayment honours end month and growth', () => {
+    const i = base()
+    i.addons.prepay = { on: true, amount: 100000, startMonth: 12, yearly: true, endMonth: 36, growthPct: 10 }
+    const s = simulate(i)
+    const lumps = s.rows.filter((r) => r.prepay > 0).map((r) => [r.m, Math.round(r.prepay)])
+    expect(lumps).toEqual([[12, 100000], [24, 110000], [36, 121000]])
+  })
+})
+
 describe('costs', () => {
   it('splits land and house loans separately', () => {
     const c = costs(defaultInputs())

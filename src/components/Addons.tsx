@@ -18,6 +18,12 @@ export function AddonsPanel({ inputs: i, set }: Props) {
             <NumField label="Lump sum (₹)" value={a.prepay.amount} onChange={(v) => up('prepay', { amount: v })} money />
             <NumField label="In month # (of loan)" value={a.prepay.startMonth} onChange={(v) => up('prepay', { startMonth: v })} />
             <label className="flex items-end gap-2 pb-2 text-xs"><input type="checkbox" className="accent-indigo-600" checked={a.prepay.yearly} onChange={(e) => up('prepay', { yearly: e.target.checked })} /> Repeat every year</label>
+            {a.prepay.yearly && (
+              <>
+                <NumField label="Last month # (0 = until loan ends)" value={a.prepay.endMonth} onChange={(v) => up('prepay', { endMonth: v })} />
+                <NumField label="Yearly increase in amount" value={a.prepay.growthPct} onChange={(v) => up('prepay', { growthPct: v })} step={0.5} suffix="%" />
+              </>
+            )}
           </div>
         )}
         <p className="text-xs text-slate-500">Floating-rate home loans to individuals carry no prepayment charge for loans sanctioned or renewed from 1 Jan 2026 (RBI).</p>
@@ -58,10 +64,13 @@ export function AddonsPanel({ inputs: i, set }: Props) {
 
       <div className="space-y-2">
         <Toggle on={a.od.on} onChange={(v) => up('od', { on: v })} label="OD-linked home loan (SBI MaxGain style)" />
+        {a.od.on && <p className="text-xs text-slate-500">Interest is saved only while money is parked. The saving stays after you withdraw, but the rate premium is paid for the whole loan.</p>}
         {a.od.on && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <NumField label="Average balance parked (₹)" value={a.od.avgBalance} onChange={(v) => up('od', { avgBalance: v })} money />
-            <NumField label="Rate premium" value={a.od.premium} onChange={(v) => up('od', { premium: v })} step={0.05} suffix="%" />
+            <NumField label="Rate premium (whole loan life)" value={a.od.premium} onChange={(v) => up('od', { premium: v })} step={0.05} suffix="%" />
+            <NumField label="Parked from month #" value={a.od.fromMonth} onChange={(v) => up('od', { fromMonth: v })} />
+            <NumField label="Withdrawn after month # (0 = never)" value={a.od.toMonth} onChange={(v) => up('od', { toMonth: v })} hint="60 = parked for 5 years, withdrawn in year 6" />
           </div>
         )}
       </div>

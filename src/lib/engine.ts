@@ -79,7 +79,8 @@ export function simulate(i: Inputs, opts: { addons?: Addons; rateExtra?: number 
     const year = i.startYear + Math.floor((i.startMonth + m - 1) / 12)
     if (a.stepUp.on && m > 1 && moy === 3) pay *= 1 + a.stepUp.pct / 100
     const opening = B
-    const odBal = a.od.on ? Math.min(a.od.avgBalance, B) : 0
+    const odActive = a.od.on && m >= a.od.fromMonth && (a.od.toMonth === 0 || m <= a.od.toMonth)
+    const odBal = odActive ? Math.min(a.od.avgBalance, B) : 0
     const interest = Math.max(0, B - odBal) * r
     const pmt = Math.min(pay, B + interest)
     B = B + interest - pmt
@@ -88,10 +89,13 @@ export function simulate(i: Inputs, opts: { addons?: Addons; rateExtra?: number 
     let prepay = 0
     if (B > 0.5) {
       if (a.prepay.on && a.prepay.amount > 0) {
-        const hit = a.prepay.yearly
-          ? m >= a.prepay.startMonth && (m - a.prepay.startMonth) % 12 === 0
-          : m === a.prepay.startMonth
-        if (hit) prepay += a.prepay.amount
+        const p = a.prepay
+        const inWindow = p.endMonth === 0 || m <= p.endMonth
+        const hit = p.yearly ? m >= p.startMonth && (m - p.startMonth) % 12 === 0 && inWindow : m === p.startMonth
+        if (hit) {
+          const k = p.yearly ? (m - p.startMonth) / 12 : 0
+          prepay += p.amount * Math.pow(1 + p.growthPct / 100, k)
+        }
       }
       if (a.family.on && a.family.month === m) prepay += a.family.amount
       prepay = Math.min(prepay, B)

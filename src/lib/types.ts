@@ -8,7 +8,7 @@ export interface Person {
 }
 
 export interface Addons {
-  prepay: { on: boolean; amount: number; startMonth: number; yearly: boolean }
+  prepay: { on: boolean; amount: number; startMonth: number; yearly: boolean; endMonth: number; growthPct: number } // endMonth 0 = no end
   stepUp: { on: boolean; pct: number }
   family: {
     on: boolean
@@ -18,7 +18,7 @@ export interface Addons {
     repayYears: number
     repayRate: number
   }
-  od: { on: boolean; avgBalance: number; premium: number }
+  od: { on: boolean; avgBalance: number; premium: number; fromMonth: number; toMonth: number } // toMonth 0 = until loan closes
 }
 
 export interface Inputs {
